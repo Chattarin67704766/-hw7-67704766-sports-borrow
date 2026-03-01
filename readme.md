@@ -1,108 +1,34 @@
-# 🏀 Sports Borrowing System
-> ระบบยืม-คืนอุปกรณ์กีฬา สำหรับบุคลากรและนักศึกษา
+# 🏆 ระบบยืม-คืนอุปกรณ์กีฬา (Sports Borrowing System)
 
-## 📋 ภาพรวมโปรเจกต์
+ระบบจัดการการยืม-คืนอุปกรณ์กีฬาสำหรับบุคลากรและนักศึกษา
+พัฒนาด้วย PHP PDO + AJAX + Tailwind CSS บน Docker
 
-ระบบนี้พัฒนาเพื่อให้บุคลากรและนักศึกษาสามารถยืม-คืนอุปกรณ์กีฬาได้อย่างสะดวก รวดเร็ว และโปร่งใส ผ่านหน้าเว็บที่เรียบง่ายและใช้งานง่าย
+## 🚀 วิธีรันโปรเจกต์
 
-### ✨ Features หลัก
-- **ระบบ Login** — แยกสิทธิ์ Admin และ User
-- **จัดการอุปกรณ์** — เพิ่ม / แก้ไข / ลบ / ดูรายการอุปกรณ์กีฬา (CRUD)
-- **ยืม-คืน** — บันทึกการยืม คืนอุปกรณ์ พร้อมตรวจสอบสถานะ
-- **รายงาน** — ดูประวัติการยืม-คืน กรองตามวันที่และผู้ยืม
-- **แจ้งเตือน** — ใช้ jQuery Confirm ทุก Action สำคัญ
+### ความต้องการเบื้องต้น
+- Docker Desktop (เปิดให้ไอคอนเป็นสีเขียว)
+- VS Code
 
-### 🛠 Tech Stack
-| Layer | Technology |
-|---|---|
-| Backend | PHP 8.x + PDO (MySQL) |
-| Frontend | Tailwind CSS + jQuery |
-| Dialog/Alert | jQuery Confirm |
-| AJAX | jQuery AJAX |
-| Database | MySQL 8.x |
-| Container | Docker + Docker Compose |
+### ขั้นตอนการรัน
+1. Clone โปรเจกต์
+   git clone https://github.com/YOUR_USERNAME/hw7-67704759-sports-borrow.git
 
----
+2. เข้าโฟลเดอร์
+   cd hw7-67704759-sports-borrow
 
-## 🚀 วิธีรันด้วย Docker
+3. รัน Docker
+   docker-compose up -d --build
 
-### Prerequisites
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (v24+)
-- Git
+4. เปิดเบราว์เซอร์
+   - หน้าเว็บ: http://localhost:8080
+   - phpMyAdmin: http://localhost:8081
 
-### 1. Clone โปรเจกต์
-```bash
-git clone https://github.com/yourname/sports-borrowing-system.git
-cd sports-borrowing-system
-```
+### ข้อมูล Login ทดสอบ
+- Username: admin
+- Password: 1234
 
-### 2. ตั้งค่า Environment
-```bash
-cp .env.example .env
-# แก้ไข .env ตามต้องการ (default ใช้งานได้เลย)
-```
-
-### 3. รัน Docker Compose
-```bash
-docker compose up -d
-```
-
-### 4. เข้าใช้งาน
-| Service | URL |
-|---|---|
-| Web App | http://localhost:8080 |
-| phpMyAdmin | http://localhost:8081 |
-
-### Default Login
-| Role | Username | Password |
-|---|---|---|
-| Admin | `admin` | `admin1234` |
-| User | `user01` | `user1234` |
-
----
-
-## 🐳 Docker Services
-
-```yaml
-# docker-compose.yml overview
-services:
-  app:      # PHP 8.x + Apache
-  db:       # MySQL 8.x
-  phpmyadmin:  # phpMyAdmin (dev only)
-```
-
-### หยุด / รีสตาร์ท
-```bash
-docker compose stop       # หยุด
-docker compose start      # เริ่มใหม่
-docker compose down -v    # ลบทุกอย่างรวม volume
-```
-
-### ดู Log
-```bash
-docker compose logs -f app   # log PHP
-docker compose logs -f db    # log MySQL
-```
-
----
-
-## 📁 โครงสร้างโปรเจกต์ (สรุป)
-```
-sports-borrowing-system/
-├── docker/             # Dockerfile, config files
-├── src/                # Source code PHP
-│   ├── config/         # Database connection
-│   ├── modules/        # แต่ละ feature
-│   └── public/         # Entry point, assets
-├── sql/                # SQL scripts
-├── .env.example
-├── docker-compose.yml
-└── readme.md
-```
-
-> ดูรายละเอียดโครงสร้างทั้งหมดใน [architecture.md](./architecture.md)
-
----
-
-## 📄 License
-MIT License — สำหรับการศึกษาและใช้งานภายในองค์กร
+## 🛠 Tech Stack
+- Backend: PHP 8.2 + PDO
+- Database: MySQL 8.0
+- Frontend: Tailwind CSS + jQuery + AJAX
+- Server: Apache (Docker)
